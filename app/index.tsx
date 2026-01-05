@@ -1,7 +1,7 @@
 import { GoalSelector } from '@/components/GoalSelector';
 import { MealInput } from '@/components/MealInput';
 import { NutritionCard } from '@/components/NutritionCard';
-import { Goal, NutritionData, rateFood, searchFood } from '@/services/nutrition';
+import { Goal, identifyFoodFromImage, NutritionData, rateFood, searchFood } from '@/services/nutrition';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -30,6 +30,20 @@ export default function HomeScreen() {
         }
     };
 
+    const handleImageSelection = async (uri: string) => {
+        setLoading(true);
+        setError(null);
+
+        try {
+            const detectedFood = await identifyFoodFromImage(uri);
+            // Automatically search for the detected food
+            await handleSearch(detectedFood);
+        } catch (e) {
+            setError("Failed to analyze image.");
+            setLoading(false);
+        }
+    };
+
     const rating = nutrition ? rateFood(nutrition, goal) : 'okay';
 
     return (
@@ -46,7 +60,7 @@ export default function HomeScreen() {
 
                     <GoalSelector selectedGoal={goal} onSelectGoal={setGoal} />
 
-                    <MealInput onSearch={handleSearch} isLoading={loading} />
+                    <MealInput onSearch={handleSearch} isLoading={loading} onImageSelected={handleImageSelection} />
 
                     {error && (
                         <View style={styles.errorContainer}>
@@ -76,7 +90,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#FAFAFA',
+        backgroundColor: '#000000', // Deep Black/Charcoal
     },
     keyboardAvoid: {
         flex: 1,
@@ -92,12 +106,12 @@ const styles = StyleSheet.create({
     appTitle: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#1A1A1A',
+        color: '#FFFFFF',
         letterSpacing: -1,
     },
     subtitle: {
         fontSize: 18,
-        color: '#888',
+        color: '#8E8E93',
         marginTop: 4,
         fontWeight: '500',
     },
@@ -109,25 +123,26 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: '700',
         marginBottom: 16,
-        color: '#1A1A1A',
+        color: '#FFFFFF',
     },
     errorContainer: {
         padding: 16,
-        backgroundColor: '#FFEBEE',
+        backgroundColor: 'rgba(255, 69, 58, 0.15)', // Transparent red
         borderRadius: 12,
         marginTop: 20,
     },
     errorText: {
-        color: '#C62828',
+        color: '#FF453A',
         fontSize: 16,
         textAlign: 'center',
+        fontWeight: '600',
     },
     emptyState: {
         marginTop: 40,
         alignItems: 'center',
     },
     emptyStateText: {
-        color: '#CCC',
+        color: '#48484A',
         fontSize: 16,
         fontWeight: '500'
     }

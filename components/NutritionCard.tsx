@@ -54,18 +54,18 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({ data, rating }) =>
 
 const styles = StyleSheet.create({
     card: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#1C1C1E', // Dark Card
         borderRadius: 28,
         padding: 24,
         width: '100%',
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 12 },
-        shadowOpacity: 0.08,
+        shadowOpacity: 0.3,
         shadowRadius: 24,
         elevation: 8,
         marginBottom: 20,
         borderWidth: 1,
-        borderColor: 'rgba(0,0,0,0.03)'
+        borderColor: 'rgba(255,255,255,0.05)'
     },
     header: {
         marginBottom: 20,
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     name: {
         fontSize: 24,
         fontWeight: '800',
-        color: '#1C1C1E',
+        color: '#FFFFFF',
         flex: 1,
         marginRight: 12,
         letterSpacing: -0.5,
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     calories: {
         fontSize: 36,
         fontWeight: '900',
-        color: '#1C1C1E',
+        color: '#FFFFFF',
         letterSpacing: -1,
     },
     calLabel: {
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: '#F2F2F7',
+        backgroundColor: '#2C2C2E',
         marginBottom: 24,
     },
     macrosContainer: {
@@ -119,16 +119,16 @@ const styles = StyleSheet.create({
     macroLabel: {
         fontSize: 15,
         fontWeight: '600',
-        color: '#3A3A3C',
+        color: '#D1D1D6',
     },
     macroValueText: {
         fontSize: 15,
         fontWeight: '700',
-        color: '#1C1C1E',
+        color: '#FFFFFF',
     },
     barBackground: {
         height: 8,
-        backgroundColor: '#F2F2F7',
+        backgroundColor: '#2C2C2E',
         borderRadius: 4,
         overflow: 'hidden',
     },

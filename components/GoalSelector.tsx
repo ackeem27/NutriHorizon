@@ -11,6 +11,7 @@ export const GoalSelector: React.FC<GoalSelectorProps> = ({ selectedGoal, onSele
     const goals: { id: Goal; label: string }[] = [
         { id: 'lose_weight', label: 'Lose Weight' },
         { id: 'build_muscle', label: 'Muscle' },
+        { id: 'gain_weight', label: 'Gain Weight' },
         { id: 'maintain', label: 'Maintain' },
     ];
 
@@ -33,6 +34,7 @@ export const GoalSelector: React.FC<GoalSelectorProps> = ({ selectedGoal, onSele
                                 styles.optionText,
                                 selectedGoal === goal.id && styles.selectedOptionText,
                             ]}
+                            numberOfLines={1}
                         >
                             {goal.label}
                         </Text>
@@ -58,32 +60,34 @@ const styles = StyleSheet.create({
     },
     container: {
         flexDirection: 'row',
-        backgroundColor: '#E5E5EA', // iOS system fill
+        backgroundColor: '#2C2C2E', // Dark Grey (System Fill Dark)
         borderRadius: 14,
-        padding: 3,
-        height: 48,
+        padding: 4,
+        height: 54,
     },
     option: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         borderRadius: 12,
+        paddingHorizontal: 2,
     },
     selectedOption: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#3A3A3C', // Lighter Grey for selection
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
+        shadowOpacity: 0.3,
         shadowRadius: 4,
         elevation: 3,
     },
     optionText: {
-        fontSize: 14,
+        fontSize: 13,
         fontWeight: '600',
-        color: '#8E8E93',
+        color: '#AEAQB2',
+        textAlign: 'center',
     },
     selectedOptionText: {
-        color: '#000000',
+        color: '#FFFFFF',
         fontWeight: '700',
     },
 });
