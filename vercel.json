@@ -1,0 +1,13 @@
+{
+    "devCommand": "expo start --web",
+    "buildCommand": "npx expo export -p web",
+    "installCommand": "npm install",
+    "outputDirectory": "dist",
+    "framework": "expo",
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}
